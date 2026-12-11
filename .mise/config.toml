@@ -3,7 +3,7 @@ periphery = "3.8.0"
 swiftformat = "0.64.8"
 lefthook = "2.3.2"
 jactionlint = { version = "v2.7.1", workflow = "release.yaml" }
-"github:oxc-project/oxc" = { version = "0.78.0", version_prefix = "oxfmt_v", matching_regex = "^oxfmt-", rename_exe = "oxfmt" }
+"github:oxc-project/oxc" = { version = "0.82.0", version_prefix = "oxfmt_v", matching_regex = "^oxfmt-", rename_exe = "oxfmt" }
 shellcheck = "0.12.0"
 
 [settings]
