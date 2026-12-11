@@ -96,14 +96,56 @@ url = "https://github.com/evilmartians/lefthook/releases/download/v2.3.2/lefthoo
 url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/846504933"
 provenance = "github-attestations"
 
-[[tools.oxfmt]]
+[[tools."github:oxc-project/oxc"]]
 version = "0.78.0"
-aube = { path = "locks/oxfmt/0.78.0", digest = "sha256:0da2508ef998e667c28c917c70d56e9d70b8513831de5663f0e0bdfae343bf2b" }
-backend = "npm:oxfmt"
+backend = "github:oxc-project/oxc"
 specifiers = ["0.78.0"]
 
-[tools.oxfmt.provenance]
-repository = "github.com/oxc-project/oxc"
+[tools."github:oxc-project/oxc".options]
+matching_regex = "^oxfmt-"
+version_prefix = "oxfmt_v"
+
+[tools."github:oxc-project/oxc"."platforms.linux-arm64"]
+checksum = "sha256:7f90c13c29ff9f8c5f6955bfff9623909cc80ddb2704007249c2532676bd5266"
+url = "https://github.com/oxc-project/oxc/releases/download/oxfmt_v0.78.0/oxfmt-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/727291684"
+provenance = "github-attestations"
+
+[tools."github:oxc-project/oxc"."platforms.linux-arm64-musl"]
+checksum = "sha256:0ae1fc604a1eff31da6fd4c053ad7530cf57e272ab37bd0fdd32cd62e76a0646"
+url = "https://github.com/oxc-project/oxc/releases/download/oxfmt_v0.78.0/oxfmt-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/727291683"
+provenance = "github-attestations"
+
+[tools."github:oxc-project/oxc"."platforms.linux-x64"]
+checksum = "sha256:ed43ec296f699a5bcbb1c1947e2aeb4271c3674e43dc6db463f8c1da4c9bf15f"
+url = "https://github.com/oxc-project/oxc/releases/download/oxfmt_v0.78.0/oxfmt-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/727291793"
+provenance = "github-attestations"
+
+[tools."github:oxc-project/oxc"."platforms.linux-x64-musl"]
+checksum = "sha256:4806dec6c75f201c594ff68542ea127cd204cbc52da5f6f112397211cedfd46f"
+url = "https://github.com/oxc-project/oxc/releases/download/oxfmt_v0.78.0/oxfmt-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/727291819"
+provenance = "github-attestations"
+
+[tools."github:oxc-project/oxc"."platforms.macos-arm64"]
+checksum = "sha256:ba7e010e627377d12fa3ea0d40433d6cbaea66abfb0ea22f998f544cbd1dea90"
+url = "https://github.com/oxc-project/oxc/releases/download/oxfmt_v0.78.0/oxfmt-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/727291686"
+provenance = "github-attestations"
+
+[tools."github:oxc-project/oxc"."platforms.macos-x64"]
+checksum = "sha256:14e6798a0bce301e4a71db54d669a176544f066c7e00ce1f6d620549520f7ad2"
+url = "https://github.com/oxc-project/oxc/releases/download/oxfmt_v0.78.0/oxfmt-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/727291779"
+provenance = "github-attestations"
+
+[tools."github:oxc-project/oxc"."platforms.windows-x64"]
+checksum = "sha256:79f999cbcadb28c3cac9e6ec5801513c87e8d01aabeb6bbb348c01f1ccb469a8"
+url = "https://github.com/oxc-project/oxc/releases/download/oxfmt_v0.78.0/oxfmt-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/727291785"
+provenance = "github-attestations"
 
 [[tools.periphery]]
 version = "3.8.0"
