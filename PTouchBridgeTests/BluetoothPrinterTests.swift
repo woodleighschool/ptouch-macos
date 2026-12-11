@@ -129,7 +129,7 @@ struct BluetoothPrinterTests {
         #expect(status.issue?.reason == (supported ? nil : "media-needed-error"))
     }
 
-    @Test func malformedStatusClosesConnection() async throws {
+    @Test func malformedStatusClosesConnection() async {
         let connection = TestConnection()
         connection.replyToStatus = false
         connection.onWrite = { _ in connection.emit(Data(repeating: 0, count: 32)) }
