@@ -1,6 +1,6 @@
-# P-touch Bridge
+# ptouch-macos
 
-A background service that makes Brother P-touch Bluetooth printers available in the macOS Print dialog. Requires macOS 26 or later.
+P-touch Bridge is a background service that makes Brother P-touch Bluetooth printers available in the macOS Print dialog. Requires macOS 26 or later.
 
 ## Usage
 
@@ -29,14 +29,10 @@ mise run test
 mise run build
 ```
 
-The service accepts PDFs over local IPP, renders them with Core Graphics, and sends Brother raster commands through IOBluetooth. Printer profiles define resolution, cassette geometry and length limits.
+The service accepts PDFs over local IPP, renders them with Core Graphics, and sends [Brother raster commands](https://download.brother.com/welcome/docp100064/cv_pte550wp750wp710bt_eng_raster_102.pdf) through IOBluetooth. Printer profiles define resolution, cassette geometry and length limits.
+
+The raster encoder is adapted from [hyiger/ptouch-lib](https://github.com/hyiger/ptouch-lib) ([MIT](PTouchBridge/THIRD-PARTY-NOTICES.txt)).
 
 ## Distribution
 
 Release Please manages versions. CI builds, signs and notarizes the installer, which places the helper in `/Library/Application Support/P-touch Bridge` and its LaunchAgent in `/Library/LaunchAgents`.
-
-## License
-
-[Apache License 2.0](LICENSE). MIT-licensed raster encoding is attributed in [THIRD-PARTY-NOTICES.txt](PTouchBridge/THIRD-PARTY-NOTICES.txt).
-
-Protocol reference: [Brother raster commands](https://download.brother.com/welcome/docp100064/cv_pte550wp750wp710bt_eng_raster_102.pdf).

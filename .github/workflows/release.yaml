@@ -15,7 +15,7 @@ permissions: {}
 
 jobs:
   release:
-    name: macOS release
+    name: macOS Release
     runs-on: xcode-27
     timeout-minutes: 30
     permissions:
@@ -28,29 +28,29 @@ jobs:
       PKG_SIGNING_IDENTITY: "Developer ID Installer: Woodleigh School (SMLKBTR495)"
 
     steps:
-      - name: Checkout release
+      - name: Checkout Release
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - name: Import Developer ID Application certificate
+      - name: Import Application Certificate
         id: application-certificate
         uses: apple-actions/import-codesign-certs@288b8ec97b82c66b6f2a6baaf7acc8dfbcbe331c # v7.2.0
         with:
           p12-file-base64: ${{ secrets.APPLE_DEVELOPER_ID_APPLICATION_P12_BASE64 }}
           p12-password: ${{ secrets.APPLE_DEVELOPER_ID_P12_PASSWORD }}
 
-      - name: Show Xcode version
+      - name: Xcode Version
         run: xcodebuild -version
 
-      - name: Validate release version
+      - name: Check Release Version
         id: release
         run: |
           VERSION="${RELEASE_TAG#v}"
           grep -Fqx "MARKETING_VERSION = ${VERSION} // x-release-please-version" Config/Version.xcconfig
           echo "version=${VERSION}" >> "${GITHUB_OUTPUT}"
 
-      - name: Archive app
+      - name: Archive App
         run: |
           xcodebuild \
             -project "${PROJECT}" \
@@ -63,7 +63,7 @@ jobs:
             CODE_SIGN_IDENTITY="Developer ID Application" \
             archive
 
-      - name: Export app
+      - name: Export App
         run: |
           xcodebuild \
             -exportArchive \
@@ -71,7 +71,7 @@ jobs:
             -exportPath "${RUNNER_TEMP}/export" \
             -exportOptionsPlist Config/ExportOptions.plist
 
-      - name: Import Developer ID Installer certificate
+      - name: Import Installer Certificate
         uses: apple-actions/import-codesign-certs@288b8ec97b82c66b6f2a6baaf7acc8dfbcbe331c # v7.2.0
         with:
           create-keychain: false
@@ -79,14 +79,14 @@ jobs:
           p12-file-base64: ${{ secrets.APPLE_DEVELOPER_ID_INSTALLER_P12_BASE64 }}
           p12-password: ${{ secrets.APPLE_DEVELOPER_ID_P12_PASSWORD }}
 
-      - name: Stage background service
+      - name: Stage Background Service
         run: |
           codesign --verify --deep --strict "${RUNNER_TEMP}/export/${APP_NAME}.app"
           ditto --norsrc packaging/root "${RUNNER_TEMP}/payload"
           ditto --norsrc "${RUNNER_TEMP}/export/${APP_NAME}.app" \
             "${RUNNER_TEMP}/payload/Library/Application Support/P-touch Bridge/${APP_NAME}.app"
 
-      - name: Build package
+      - name: Build Package
         id: package
         uses: woodleighschool/.github/actions/apple-pkg@583bc37748899a9154880b1c538b15cf46b5b05d # apple-pkg-v1.0.0
         with:
@@ -96,7 +96,7 @@ jobs:
           signing-identity: ${{ env.PKG_SIGNING_IDENTITY }}
           output: dist/${{ env.APP_NAME }}-${{ steps.release.outputs.version }}.pkg
 
-      - name: Notarize package
+      - name: Notarize Package
         uses: woodleighschool/.github/actions/apple-notarize@a85ca6bcf210fe5e22e50da1d832f211c2b44605 # apple-notarize-v2.0.0
         with:
           product-path: ${{ steps.package.outputs.path }}
@@ -104,14 +104,14 @@ jobs:
           api-key-id: ${{ vars.APPSTORE_API_KEY_ID }}
           api-private-key: ${{ secrets.APPSTORE_API_PRIVATE_KEY }}
 
-      - name: Verify package
+      - name: Verify Package
         env:
           PKG_PATH: ${{ steps.package.outputs.path }}
         run: |
           pkgutil --check-signature "${PKG_PATH}"
           spctl --assess --type install --verbose=2 "${PKG_PATH}"
 
-      - name: Upload release asset
+      - name: Upload Release Asset
         env:
           GH_TOKEN: ${{ github.token }}
           PKG_PATH: ${{ steps.package.outputs.path }}

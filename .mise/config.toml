@@ -24,7 +24,7 @@ xcodebuild build \
   -project PTouchBridge.xcodeproj \
   -scheme PTouchBridge \
   -configuration Release \
-  -destination 'generic/platform=macOS' \
+  -destination generic/platform=macOS \
   CODE_SIGNING_ALLOWED=NO
 """
 
@@ -38,7 +38,7 @@ periphery scan \
   --disable-update-check \
   --relative-results \
   -- \
-  -destination 'platform=macOS' \
+  -destination platform=macOS \
   CODE_SIGNING_ALLOWED=NO
 """
 
@@ -47,7 +47,7 @@ run = """
 xcodebuild test \
   -project PTouchBridge.xcodeproj \
   -scheme PTouchBridge \
-  -destination 'platform=macOS' \
+  -destination platform=macOS \
   CODE_SIGNING_ALLOWED=NO
 """
 

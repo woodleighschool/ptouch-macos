@@ -41,7 +41,7 @@ jobs:
         with:
           install_args: --locked arbitre
 
-      - name: Lint workflows
+      - name: Lint Workflows
         env:
           GH_TOKEN: ${{ github.token }}
         run: arbitre --online --shellcheck= --format github
@@ -61,19 +61,19 @@ jobs:
         with:
           install_args: --locked periphery swiftformat shellcheck
 
-      - name: Show Xcode version
+      - name: Xcode Version
         run: xcodebuild -version
 
-      - name: Check formatting
+      - name: Check Formatting
         run: mise run fmt-check
 
-      - name: Run linters
+      - name: Lint
         run: mise run lint
 
-      - name: Run tests
+      - name: Test
         run: mise run test
 
-      - name: Build app
+      - name: Build App
         run: mise run build
 
   status:
@@ -86,7 +86,7 @@ jobs:
     timeout-minutes: 5
     permissions: {}
     steps:
-      - name: Check results
+      - name: Check Results
         env:
           RESULTS: ${{ toJSON(needs) }}
         run: jq -e 'all(.[]; .result == "success")' <<<"$RESULTS"
